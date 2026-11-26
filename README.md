@@ -31,9 +31,9 @@ del grupo. Si falta algún dato, se advierte en la realimentación.
 
 | Nombre completo | Código | Correo institucional |
 |---|---|---|
-| | | |
-| | | |
-| | | |
+| Wilson Andres Gomez Gutierrez | 22601217 | wilson_and.gomez@uao.edu.co |
+
+Trabajo individual.
 
 ## Entrega
 
