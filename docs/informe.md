@@ -3,8 +3,11 @@
 Todas las cifras de este informe salen de `python miniproyecto.py`, y las
 figuras son las que ese guion deja en `figuras/`. Las tablas auxiliares
 (`semillas.csv`, `errores_por_mes.csv` y `rmse_por_origen.csv`) quedan en
-`resultados/` junto a `metricas.csv`. El guion completo tarda unos 95
-segundos en un portátil con CPU.
+`resultados/` junto a `metricas.csv`. Las cifras son las de la acción de
+GitHub, que corre el guion en Linux con CPU en unos 100 segundos, y los
+archivos de `figuras/` y `resultados/` son los que deja esa corrida. En macOS
+el Random Forest y las redes cambian en los decimales (por ejemplo, el RMSE
+del bosque sale 133,08 en lugar de 132,47); las conclusiones no cambian.
 
 ## 1. La serie y el modelo a superar
 
@@ -50,8 +53,8 @@ ese paquete entre 1992 y 2027. Las métricas en este *backtest* son:
 
 El MAE y el MAPE coinciden con los del miniproyecto 1. El RMSE sale 121,79
 en lugar de 121,80, la misma diferencia que ya anotamos en el miniproyecto 1
-entre macOS y la acción de GitHub (Linux). Esta vez sale 121,79 también en
-macOS. Lo más probable es que venga de las bibliotecas, que cambiaron de
+entre macOS y la acción de GitHub (Linux). Esta vez sale 121,79 en los dos
+sistemas. Lo más probable es que venga de las bibliotecas, que cambiaron de
 versión (`statsmodels` 0.14.6 a 0.15.0, y también `numpy`, `pandas` y
 `scipy`): los festivos son las mismas fechas, así que la entrada del modelo
 no cambió. Las versiones nuevas quedan fijas en `requirements.txt`.
@@ -107,7 +110,7 @@ de 2023-09 a 2024-08.
 | Modelo | RMSE sobre el nivel | RMSE sobre la diferencia |
 |---|---|---|
 | KNN | 399,6 | 231,2 |
-| Random Forest | 279,0 | 200,0 |
+| Random Forest | 281,0 | 200,1 |
 
 KNN sobre el nivel nunca pronostica más de 6.721 millones, aunque diciembre
 de 2023 vendió 7.819. Con la diferencia llega a 7.994. Las dos pruebas usan
@@ -164,7 +167,7 @@ validación y su error dejaría de medir el pronóstico de meses nuevos.
 |---|---|---|---|---|
 | KNN | `n_neighbors` ∈ {3, 5, 10, 20} | 5 | 198,8 | 235,6 |
 | SVR | `C` ∈ {0,1; 1; 10}, `epsilon` ∈ {0,01; 0,05; 0,1} | C = 1, ε = 0,05 | 297,1 | 314,0 |
-| Random Forest | `max_depth` ∈ {4, 8, None}, `min_samples_leaf` ∈ {1, 5, 10} | 8 y 1 | 207,2 | 239,9 |
+| Random Forest | `max_depth` ∈ {4, 8, None}, `min_samples_leaf` ∈ {1, 5, 10} | 8 y 1 | 207,4 | 239,9 |
 | XGBoost | `max_depth` ∈ {2, 3, 5}, `learning_rate` ∈ {0,03; 0,1; 0,3} | 2 y 0,03 | 212,7 | 233,1 |
 
 El `epsilon` del SVR está en miles de millones, así que va de 10 a 100
@@ -183,7 +186,7 @@ anteriores al *backtest*:
 |---|---|---|---|
 | `media_3` | 0,332 | `rezago_1` | 0,323 |
 | `rezago_2` | 0,192 | `media_3` | 0,257 |
-| `rezago_1` | 0,163 | `rezago_2` | 0,143 |
+| `rezago_1` | 0,162 | `rezago_2` | 0,143 |
 | `rezago_3` | 0,063 | `rezago_3` | 0,049 |
 | `dif_viernes_sabados` | 0,051 | `dif_viernes_sabados` | 0,042 |
 
@@ -197,7 +200,7 @@ de la banda en los rezagos 1, 2, 3, 9, 10 y 12, con valores de 0,68, 0,44 y
 calendario (0,051), y 0,025 en XGBoost. Los rezagos 9 y 10, que también
 salen de la banda, pesan alrededor de 0,02, como los demás rezagos de 4 a
 11. La variable de calendario queda quinta en los dos modelos. El mes del
-año queda en el puesto 11 de 16 en el bosque (0,015) y en el 15 en XGBoost
+año queda en el puesto 13 de 16 en el bosque (0,014) y en el 15 en XGBoost
 (0,011), porque la diferencia con hace 12 meses ya quitó el patrón de cada
 mes. La figura ordena las columnas por el promedio de los dos modelos.
 
@@ -211,7 +214,7 @@ otra vez.
 | Modelo | RMSE | MAE | MAPE (%) | Parámetros |
 |---|---|---|---|---|
 | XGBoost | 122,17 | 98,01 | 1,76 | 1.400 |
-| Random Forest | 133,08 | 102,83 | 1,86 | 15.676 |
+| Random Forest | 132,47 | 102,39 | 1,85 | 15.676 |
 | KNN | 154,54 | 130,67 | 2,33 | 6.080 |
 | SVR | 244,49 | 226,09 | 4,01 | 3.231 |
 
@@ -279,27 +282,27 @@ siempre la media del entrenamiento: 2,755 para las redes sobre la serie y
 | Candidata | Parámetros | Validación mínima | Época del mínimo | Entrenamiento en la época 300 | Validación en la época 300 |
 |---|---|---|---|---|---|
 | MLP (8 ocultas) | 145 | 0,579 | 28 | 0,148 | 0,996 |
-| MLP (16 ocultas) | 289 | 0,492 | 31 | 0,097 | 0,651 |
-| MLP (32 ocultas) | 577 | 0,422 | 23 | 0,037 | 1,223 |
-| LSTM (16 ocultas) | 1.233 | 0,721 | 211 | 0,109 | 0,974 |
-| Híbrido (MLP de 8) | 152 | 1,309 | 31 | | 3,916 |
+| MLP (16 ocultas) | 289 | 0,492 | 31 | 0,097 | 0,655 |
+| MLP (32 ocultas) | 577 | 0,422 | 23 | 0,037 | 1,178 |
+| LSTM (16 ocultas) | 1.233 | 0,720 | 210 | 0,112 | 0,894 |
+| Híbrido (MLP de 8) | 152 | 1,309 | 31 | | 4,567 |
 
 En los tres MLP la pérdida de entrenamiento baja durante las 300 épocas y
 la de validación toca fondo entre las épocas 23 y 31. Después, en los de 8 y
-16 neuronas la validación sube, vuelve a bajar y termina en 0,996 y 0,651,
+16 neuronas la validación sube, vuelve a bajar y termina en 0,996 y 0,655,
 por encima de sus mínimos (0,579 y 0,492) pero sin alejarse mucho. El de 32
 es el que sobreajusta de forma clara: su validación sube casi sin pausa
-desde la época 23 y termina en 1,223, casi el triple de su mínimo, mientras
+desde la época 23 y termina en 1,178, casi el triple de su mínimo, mientras
 su pérdida de entrenamiento llega a 0,037. Con solo 12 meses de validación
 estas curvas son ruidosas, y por eso tomamos la época del mínimo en lugar
 de un número fijo. Gana el MLP de 32, con 0,422 en la época 23, y queda
 con 23 épocas. La LSTM aprende más despacio: su validación baja hasta la
-época 211 con oscilaciones, y su mínimo, 0,721, es peor que el de cualquier
+época 210 con oscilaciones, y su mínimo, 0,720, es peor que el de cualquier
 MLP. Recibe menos información que ellos.
 
 En el híbrido, el mínimo de validación (1,309 en la época 31) queda apenas
-por debajo de responder la media (1,535). Desde la época 52 la red ya lo
-hace peor que la media, y termina en 3,916. El residuo de validación es
+por debajo de responder la media (1,535). Desde la época 51 la red ya lo
+hace peor que la media, y termina en 4,567. El residuo de validación es
 además más variable que el de entrenamiento: 106 millones de desviación
 frente a 87. La red encuentra poco en el residuo, y lo pierde con unas
 veinte épocas de más.
@@ -307,54 +310,53 @@ veinte épocas de más.
 ### Cinco semillas
 
 La mejor red en el *backtest* fue el híbrido, con RMSE
-de 120,12 y la semilla 2026. Con las semillas 2026, 1, 7, 42 y 11, cada una
+de 120,10 y la semilla 2026. Con las semillas 2026, 1, 7, 42 y 11, cada una
 por el *backtest* completo (`resultados/semillas.csv`):
 
 | Semilla | RMSE | MAE | MAPE (%) |
 |---|---|---|---|
-| 2026 | 120,12 | 100,34 | 1,81 |
+| 2026 | 120,10 | 100,31 | 1,81 |
 | 1 | 125,21 | 104,99 | 1,89 |
-| 7 | 126,18 | 104,59 | 1,88 |
-| 42 | 126,33 | 105,73 | 1,90 |
-| 11 | 124,57 | 102,44 | 1,86 |
+| 7 | 126,12 | 104,56 | 1,88 |
+| 42 | 126,22 | 105,66 | 1,90 |
+| 11 | 124,63 | 102,52 | 1,86 |
 
-La media es 124,48 y la desviación 2,54. La semilla 2026, la de la tabla,
+La media es 124,46 y la desviación 2,52. La semilla 2026, la de la tabla,
 es la mejor de las cinco y la única que queda por debajo del SARIMAX
-(121,79). La media queda 2,69 por encima del clásico, 1,1 desviaciones. Si
-se promedian los cinco pronósticos en cada origen, el RMSE es 123,46,
+(121,79). La media queda 2,67 por encima del clásico, 1,1 desviaciones. Si
+se promedian los cinco pronósticos en cada origen, el RMSE es 123,43,
 también peor que el SARIMAX. La diferencia entre el híbrido y el clásico es
 del mismo tamaño que lo que cambia el híbrido al cambiar de semilla, así que
 con estos 13 orígenes no se puede decir que lo mejore.
 
 ## 5. La tabla y la elección
 
-`resultados/metricas.csv`, ordenada por RMSE. Los segundos son los de una
-corrida en macOS y cambian un poco entre corridas y entre máquinas; las
-métricas no cambian.
+`resultados/metricas.csv`, ordenada por RMSE. Los segundos son los de la
+acción de GitHub y cambian un poco entre corridas; las métricas no.
 
 | Modelo | RMSE | MAE | MAPE (%) | Parámetros | Segundos |
 |---|---|---|---|---|---|
-| Híbrido SARIMAX + MLP, 31 épocas | 120.12 | 100.34 | 1.81 | 152 | 9.4 |
-| SARIMAX(1,1,1)(1,1,1)12 + calendario | 121.79 | 98.38 | 1.78 | 7 | 9.2 |
-| XGBoost | 122.17 | 98.01 | 1.76 | 1400 | 2.4 |
-| MLP (32 ocultas), 23 épocas | 124.69 | 103.09 | 1.87 | 577 | 0.2 |
-| Random Forest | 133.08 | 102.83 | 1.86 | 15676 | 1.8 |
-| KNN | 154.54 | 130.67 | 2.33 | 6080 | 0.2 |
-| LSTM (16 ocultas), 211 épocas | 156.77 | 128.56 | 2.34 | 1233 | 4.1 |
+| Híbrido SARIMAX + MLP, 31 épocas | 120.1 | 100.31 | 1.81 | 152 | 10.7 |
+| SARIMAX(1,1,1)(1,1,1)12 + calendario | 121.79 | 98.38 | 1.78 | 7 | 10.0 |
+| XGBoost | 122.17 | 98.01 | 1.76 | 1400 | 0.7 |
+| MLP (32 ocultas), 23 épocas | 124.69 | 103.09 | 1.87 | 577 | 0.4 |
+| Random Forest | 132.47 | 102.39 | 1.85 | 15676 | 2.5 |
+| KNN | 154.54 | 130.67 | 2.33 | 6080 | 0.3 |
+| LSTM (16 ocultas), 210 épocas | 156.05 | 127.86 | 2.32 | 1233 | 3.1 |
 | estacional ingenuo | 178.38 | 144.89 | 2.55 | 0 | 0.0 |
-| SVR | 244.49 | 226.09 | 4.01 | 3231 | 0.2 |
+| SVR | 244.49 | 226.09 | 4.01 | 3231 | 0.3 |
 
 ![Pronósticos desde el último origen](../figuras/pronosticos.png)
 
-Los tres primeros quedan en 2,05 de RMSE (de 120,12 a 122,17), menos que la
+Los tres primeros quedan en 2,07 de RMSE (de 120,10 a 122,17), menos que la
 desviación del híbrido entre semillas, y cada uno gana en una métrica:
 el híbrido en RMSE, XGBoost en MAE y MAPE. Todos los modelos le ganan al
 estacional ingenuo menos el SVR.
 
-Por origen, el ganador cambia mucho. El MLP tiene el RMSE más bajo en 4 de
-los 13 orígenes, KNN en 3, y el híbrido, el SARIMAX y XGBoost en 2 cada uno.
-El MLP gana en cuatro de los cinco orígenes de 2024-09 a 2025-01, y KNN en
-los tres últimos (2025-06 a 2025-08). Ningún modelo domina todo el periodo.
+Por origen, el ganador cambia mucho. El MLP y KNN tienen el RMSE más
+bajo en 3 de los 13 orígenes cada uno; el híbrido, el SARIMAX y XGBoost en
+2, y el Random Forest en 1. El MLP gana los tres orígenes seguidos de
+2024-11 a 2025-01, y KNN los tres últimos (2025-06 a 2025-08). Ningún modelo domina todo el periodo.
 
 El mes que cada modelo pronostica peor sale de `resultados/errores_por_mes.csv`
 (error absoluto medio en millones; sesgo = real − pronóstico):
@@ -369,7 +371,7 @@ El mes que cada modelo pronostica peor sale de `resultados/errores_por_mes.csv`
 | XGBoost | febrero | 184 | −30 |
 | MLP | enero | 188 | +188 |
 | LSTM | enero | 243 | +243 |
-| Híbrido | febrero (empata con enero) | 158 | −19 |
+| Híbrido | febrero | 159 | −19 |
 
 Las dos redes que trabajan sobre la serie tienen su peor mes en enero, y
 siempre por debajo de lo real: el MLP por 188 millones y la LSTM por 243 en
@@ -421,15 +423,15 @@ La LSTM queda última entre las redes. Nuestra hipótesis es que le falta
 la variable de calendario, que en el miniproyecto 1 bajó el RMSE del SARIMA
 de 141,19 a 121,80, y que la LSTM no recibe porque solo ve los 12 rezagos.
 No la probamos con una LSTM que sí la reciba. Lo que sí muestra la tabla es
-que su RMSE, 156,77, queda por encima del SARIMA sin exógenas, y que su
-validación mínima (0,721) ya era la peor de las redes antes del
+que su RMSE, 156,05, queda por encima del SARIMA sin exógenas, y que su
+validación mínima (0,720) ya era la peor de las redes antes del
 *backtest*.
 
 ## 6. Conclusión
 
 El modelo que pondríamos a pronosticar la serie cada mes es el SARIMAX del
 miniproyecto 1. El híbrido tiene el RMSE más bajo de la tabla, pero con la
-semilla 2026. Su media con cinco semillas es 124,48, peor que 121,79, y la
+semilla 2026. Su media con cinco semillas es 124,46, peor que 121,79, y la
 diferencia está dentro de lo que cambia al cambiar la semilla. XGBoost queda
 a 0,38 de RMSE y gana por 0,37 millones de MAE; con 13 orígenes esa
 diferencia no separa a los dos modelos.
@@ -439,8 +441,8 @@ guarda 1.400 nodos y necesita la tabla de 380 filas; el híbrido suma 145
 pesos de red a los 7 del SARIMAX y, en el último origen, entrena la red con
 379 filas de residuos.
 
-En tiempo, el SARIMAX tarda 9,2 segundos en el *backtest* y XGBoost 2,4. Ahí
-XGBoost es más barato. El híbrido tarda 9,4 con una semilla, porque ajusta el
+En tiempo, el SARIMAX tarda 10,0 segundos en el *backtest* y XGBoost 0,7. Ahí
+XGBoost es más barato. El híbrido tarda 10,7 con una semilla, porque ajusta el
 SARIMAX y además la red, y para no depender de la suerte habría que entrenar
 cinco redes por origen. Antes hay que elegir sus épocas con validación, y la
 curva muestra que veinte épocas de más lo dejan peor que no corregir nada.
