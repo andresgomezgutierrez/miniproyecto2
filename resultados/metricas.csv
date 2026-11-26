@@ -1,2 +1,10 @@
 modelo,RMSE,MAE,MAPE,parametros,segundos
-estacional ingenuo,53.33,51.46,11.47,0,0.0
+"Híbrido SARIMAX + MLP, 31 épocas",120.12,100.34,1.81,152,9.4
+"SARIMAX(1,1,1)(1,1,1)12 + calendario",121.79,98.38,1.78,7,9.2
+XGBoost,122.17,98.01,1.76,1400,2.4
+"MLP (32 ocultas), 23 épocas",124.69,103.09,1.87,577,0.2
+Random Forest,133.08,102.83,1.86,15676,1.8
+KNN,154.54,130.67,2.33,6080,0.2
+"LSTM (16 ocultas), 211 épocas",156.77,128.56,2.34,1233,4.1
+estacional ingenuo,178.38,144.89,2.55,0,0.0
+SVR,244.49,226.09,4.01,3231,0.2
