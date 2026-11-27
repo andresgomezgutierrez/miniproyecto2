@@ -460,3 +460,9 @@ series tendría muchos más datos, mientras que el SARIMAX necesita un ajuste
 y una revisión de órdenes por serie. Con una sola serie mensual, el modelo
 de 7 parámetros pronostica igual que los de 152 a 1.400 y se puede explicar
 coeficiente por coeficiente.
+
+---
+
+## Nota de revisión documental
+
+Se revisó la correspondencia entre la metodología descrita, los procedimientos implementados en `miniproyecto.py`, las métricas reportadas y los archivos generados durante la ejecución automatizada. Se mantiene la conclusión del informe: el SARIMAX se selecciona por su estabilidad, interpretabilidad y desempeño consistente frente a las alternativas evaluadas.
