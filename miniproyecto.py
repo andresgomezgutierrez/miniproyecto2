@@ -11,6 +11,10 @@ La serie: ventas mensuales de las licorerías de Estados Unidos (cerveza, vino
 y licor, NAICS 4453), en millones de dólares, sin ajuste estacional. Fuente:
 U.S. Census Bureau, Monthly Retail Trade, tomada de FRED (MRTSSM4453USN). Es
 la misma serie del miniproyecto 1.
+
+# Revisión de mantenimiento:
+# La implementación, las dependencias y la ejecución automatizada se revisan
+# junto con docs/informe.md para conservar la trazabilidad de los resultados.
 """
 import time
 import warnings
